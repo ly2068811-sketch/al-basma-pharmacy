@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ana3D">
+<meta name="theme-color" content="#0f1419">
+<title>Ana3D · تشريح</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lang-both">
+<header id="top">
+  <button class="icon-btn" id="menuBtn" aria-label="Bones list">☰</button>
+  <div class="logo">Ana<span>3D</span> <span class="ar-only-inline">· تشريح</span></div>
+  <input id="search" type="search" placeholder="Search bone… / ابحث عن عظمة…" autocomplete="off">
+  <div class="spacer"></div>
+  <div class="seg" id="langSeg">
+    <button data-lang="both" class="on">EN + ع</button><button data-lang="en">EN</button><button data-lang="ar">ع</button>
+  </div>
+  <button class="icon-btn" id="aboutBtn" aria-label="About">ⓘ</button>
+</header>
+
+<main>
+  <aside id="side"></aside>
+  <section id="view">
+    <canvas id="c"></canvas>
+    <div id="pins"></div>
+    <div class="tools">
+      <button class="icon-btn" id="backBtn" hidden title="Back">←</button>
+      <button class="icon-btn" id="resetBtn" title="Reset view">⟲</button>
+      <button class="icon-btn" id="showAllBtn" hidden title="Show hidden bones">👁</button>
+    </div>
+    <div id="isoTitle" hidden></div>
+    <div id="views" hidden></div>
+    <div id="card" hidden></div>
+    <div id="hint"><span class="en">Tap a bone · drag to rotate · pinch to zoom · two fingers to pan</span><span class="ar">اضغط على عظمة · اسحب للتدوير · اقرص للتكبير · إصبعين للتحريك</span></div>
+    <div id="loading"><div class="spin"></div><div><span class="en">Loading bones…</span> <span class="ar">جاري تحميل العظام…</span></div></div>
+  </section>
+</main>
+
+<div id="about" hidden>
+  <div class="about-box">
+    <h2>Ana3D <small>v0.1 — Upper limb</small></h2>
+    <p class="en">Educational 3D bone atlas. Works offline after the first visit (Add to Home Screen).</p>
+    <p class="ar" dir="rtl">أطلس عظام ثلاثي الأبعاد للتعلّم. يشتغل بدون إنترنت بعد أول فتحة (أضفه للشاشة الرئيسية).</p>
+    <h3>Sources & licences</h3>
+    <ul>
+      <li>Bone meshes: <b>BodyParts3D</b>, © The Database Center for Life Science, licensed under CC Attribution 4.0 International (release 3.0).</li>
+      <li>Landmark positions: <b>Z-Anatomy</b> (models derived from BodyParts3D), CC BY-SA 4.0 — transferred onto the BodyParts3D meshes.</li>
+      <li>3D engine: three.js (MIT).</li>
+      <li>This app’s content is shared under <b>CC BY-SA 4.0</b>.</li>
+    </ul>
+    <p class="warn en">Study aid only — verify with your textbook/atlas. Shapes come from one adult male specimen.</p>
+    <p class="warn ar" dir="rtl">للمراجعة فقط — تأكد من كتابك أو الأطلس. الأشكال مأخوذة من عيّنة واحدة لذكر بالغ.</p>
+    <button id="aboutClose" class="btn pri">OK</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
