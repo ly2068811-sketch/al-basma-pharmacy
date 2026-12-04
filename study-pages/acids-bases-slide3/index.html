@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acids and Bases Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study sheet: exact, calm, dense but breathable
+   IDEA a lab indicator card: universal-indicator colours become the colour code of every concept
+   PICTURE the pH indicator strip under the title, plus one working mini-diagram per term
+   COLOUR white paper, ink #141821; acid carmine, base indigo, buffer green, osmolality teal, glosses brown
+   TYPE IBM Plex Sans 700 + IBM Plex Sans Arabic
+   LAYOUT two A4 sheets; rows = diagram left, text right; phone: sheets reflow, diagram above text */
+:root{color-scheme:light dark;--desk:light-dark(#e8e6e1,#17191e);--barbg:light-dark(#ffffffe6,#1f2228e6);--barink:light-dark(#141821,#eef0f4);--ink:#141821;--mut:#5d6372;--rule:#e2e4ea;--acid:#c8232c;--base:#2f45b5;--buf:#15814a;--osm:#0b7a8f;--gl:#94550f;--ar:'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,sans-serif;--en:'IBM Plex Sans',system-ui,'Segoe UI',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:13.5px/1.55 var(--en);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[dir=rtl],.arf{font-family:var(--ar)}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px max(16px,3vw);background:var(--barbg);color:var(--barink);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--barink) 14%,transparent)}
+.bar p{margin:0;font:600 14px var(--ar)}
+.bar div{display:flex;gap:8px;flex-wrap:wrap}
+.bar button{font:600 14px var(--ar);min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--barink) 30%,transparent);background:transparent;color:var(--barink);cursor:pointer}
+.bar button:hover{border-color:var(--barink)}
+.bar button[aria-pressed=true]{background:var(--buf);border-color:var(--buf);color:#fff}
+.bar button:focus-visible,.term:focus-visible,.q:focus-visible{outline:3px solid #2f45b5;outline-offset:3px}
+.sheet{position:relative;width:794px;min-height:1123px;margin:24px auto;padding:34px 44px 64px;background:#fff;color:var(--ink);box-shadow:0 1px 2px #0000001a,0 8px 28px #00000014;color-scheme:light}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px}
+h1{font:700 44px/1.02 var(--en);letter-spacing:-.025em;margin:0}
+.h1ar{font:600 21px/1.35 var(--ar);margin:4px 0 0;color:#2c3140;text-align:left}
+.meta{display:flex;align-items:center;gap:12px;text-align:end;font-size:12.5px;color:var(--mut);line-height:1.45}
+.meta b{color:var(--ink);font-weight:600}
+.slide{width:64px;height:64px;border-radius:50%;border:2px solid var(--ink);display:grid;place-content:center;text-align:center;line-height:1}
+.slide span{font-size:10px;font-weight:600;color:var(--mut)}
+.slide strong{font-size:27px}
+.strip{margin-top:12px}
+.ends{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.ends .a{color:var(--acid)}.ends .n{color:#3f8a2b}.ends .b{color:var(--base)}
+.scale{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));height:44px;border-radius:9px;overflow:hidden}
+.scale span{display:grid;place-items:center;font:600 15px var(--en);color:#fff}
+.scale .d{color:var(--ink)}
+.marks{position:relative;height:36px}
+.mk{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font:500 11.5px/1.3 var(--ar);color:#2c3140;white-space:nowrap}
+.mk::before{content:"";width:1.5px;height:9px;background:var(--ink)}
+.mk.br::before{width:100%;height:7px;background:none;border:1.5px solid var(--ink);border-top:0}
+.mk.br{transform:none}
+.mk.bl{color:var(--buf);font-weight:700}
+.mk.bl::before{background:var(--buf);width:2.5px}
+.sec{display:flex;align-items:baseline;gap:10px;margin:10px 0 0;font:700 17px var(--en)}
+.sec span{font:600 15px var(--ar);color:var(--mut)}
+.sec::after{content:"";flex:1;border-bottom:1.5px solid var(--ink);transform:translateY(-4px)}
+.term{display:grid;grid-template-columns:164px minmax(0,1fr);gap:16px;padding:8px 0;border-top:1px solid var(--rule)}
+.sec+.term{border-top:0}
+.viz{background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:10px;padding:6px 6px 7px;display:flex;flex-direction:column;justify-content:center;align-self:start}
+.viz svg{display:block;width:100%;height:auto}
+.viz svg text{font-family:var(--en)}
+.f{font:600 12px/1.35 var(--en);text-align:center;color:var(--c);margin:2px 0 0;direction:ltr}
+.fa{font:500 11.5px/1.45 var(--ar);text-align:center;color:var(--mut);margin:1px 0 0}
+.th{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h3{font:700 18.5px/1.15 var(--en);margin:0;color:var(--c)}
+.th span{font:600 14px var(--ar);color:var(--c)}
+.en{margin:0;line-height:2}
+ruby{ruby-align:center}
+rt{font:500 10.5px var(--ar);color:var(--gl);padding-bottom:1px}
+.en b{font-weight:700;color:var(--c)}
+.arb{margin:3px 0 0;padding-top:4px;border-top:1px dashed #d5d8df;font-size:13.5px;line-height:1.65;color:#2c3140}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--en)}
+.ft{position:absolute;left:44px;right:44px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)}
+.ft b{color:var(--ink)}
+.pg{min-width:30px;height:30px;padding:0 8px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+.s2 .sec{margin-top:30px}
+.two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.h4{font:700 16px/1.3 var(--ar);margin:0 0 4px}
+.h4 .ltr{color:var(--osm)}
+.body{margin:0;font-size:14px;line-height:1.8}
+.an{margin:10px 0 0;border:1.5px dashed #9aa1ae;border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.75}
+.an b{color:var(--gl)}
+.facts{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.facts li{padding-inline-start:14px;position:relative;font-size:13.5px;line-height:1.7}
+.facts li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--osm)}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:6px;margin-top:8px}
+.nd{border-radius:10px;padding:9px 8px;text-align:center;background:color-mix(in srgb,var(--c) 9%,#fff);border:1.5px solid var(--c)}
+.nd b{display:block;font:700 15px var(--en);color:var(--c)}
+.nd>span{display:block;font:500 12.5px/1.4 var(--ar);color:#2c3140}
+.op{align-self:center;font:700 20px var(--en);color:var(--mut)}
+.nd.ph{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#c81d25,#f4cd2a,#6dbb45,#1878a6,#562d86) border-box}
+.nd.ph b{color:var(--ink)}
+.body2{margin:8px 0 0;font-size:13.5px;line-height:1.75}
+.traps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.tr{border:1px solid var(--rule);border-radius:10px;padding:9px 12px;background:#fafbfc}
+.tr h4{margin:0 0 3px;font:700 14.5px/1.4 var(--ar);color:var(--acid)}
+.tr p{margin:0;font-size:13px;line-height:1.75}
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:8px 0 0;padding:0;list-style:none;counter-reset:q}
+.q{counter-increment:q;position:relative;padding:7px 12px 7px 10px;padding-inline-start:38px;border-radius:10px;border:1px solid var(--rule);font-size:13.5px;line-height:1.65;cursor:pointer}
+.q::before{content:counter(q);position:absolute;inset-inline-start:9px;top:8px;width:21px;height:21px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 12px var(--en)}
+.ans{display:block;color:var(--buf);font-weight:600;filter:blur(5px);transition:filter .2s;user-select:none}
+.q.open .ans{filter:none;user-select:auto}
+.tip{margin:6px 0 0;font-size:12.5px;color:var(--mut)}
+.key{display:none;margin-top:10px;padding:7px 12px;border-top:1.5px solid var(--ink);font-size:12px;line-height:1.7;transform:rotate(180deg);color:#2c3140}
+body.rev .term .en,body.rev .term .arb{filter:blur(5px);transition:filter .2s}
+body.rev .term{cursor:pointer}
+body.rev .term.show .en,body.rev .term.show .arb{filter:none}
+@media (prefers-reduced-motion:reduce){.ans,body.rev .term .en,body.rev .term .arb{transition:none}}
+@media screen and (max-width:840px){
+.sheet{width:auto;min-height:0;margin:0 0 10px;padding:22px 16px 64px;box-shadow:none}
+.ft{left:16px;right:16px}
+.two{grid-template-columns:minmax(0,1fr)}
+.two svg{max-width:360px;margin:0 auto}
+.chain{grid-template-columns:minmax(0,1fr)}
+.op{justify-self:center;line-height:1}
+}
+@media screen and (max-width:600px){
+h1{font-size:34px}
+.hd{grid-template-columns:minmax(0,1fr)}
+.meta{text-align:start}
+.term{grid-template-columns:minmax(0,1fr);gap:10px}
+.viz{width:min(100%,250px)}
+.scale span{font-size:12px}
+.mk{font-size:11px}
+.traps,.quiz{grid-template-columns:minmax(0,1fr)}
+}
+@page{size:A4;margin:0}
+@media print{
+body{background:#fff}
+.bar{display:none}
+.sheet{margin:0;box-shadow:none;width:210mm;height:297mm;min-height:0;overflow:hidden;break-after:page}
+.ans{display:none}
+.tip{display:none}
+.key{display:block}
+body.rev .term .en,body.rev .term .arb{filter:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b4150"/></marker>
+<g id="mHA"><circle r="9" fill="#dcdfe6" stroke="#8a90a0" stroke-width="1.2"/><circle cx="8" cy="-7" r="5" fill="#c8232c"/></g>
+<g id="mA"><circle r="9" fill="#dcdfe6" stroke="#8a90a0" stroke-width="1.2"/><path d="M-3.5 0H3.5" stroke="#3a3f4b" stroke-width="1.8"/></g>
+<g id="mH"><circle r="5.5" fill="#c8232c"/><path d="M-2.6 0H2.6M0 -2.6V2.6" stroke="#fff" stroke-width="1.5"/></g>
+<g id="mB"><circle r="9" fill="#dfe4fb" stroke="#2f45b5" stroke-width="1.2"/></g>
+<g id="mBH"><circle r="9" fill="#dfe4fb" stroke="#2f45b5" stroke-width="1.2"/><circle cx="8" cy="-7" r="4.5" fill="#b4b9c5"/><path d="M-2.6 0H2.6M0 -2.6V2.6" stroke="#2f45b5" stroke-width="1.5"/></g>
+<g id="mOH"><circle r="6.5" fill="#2f45b5"/><circle cx="6" cy="-5" r="3.8" fill="#b4b9c5"/><path d="M-2.4 0H2.4" stroke="#fff" stroke-width="1.5"/></g>
+</defs></svg>
+
+<nav class="bar" aria-label="أدوات المراجعة">
+<p dir="rtl">ورقة مراجعة · صفحتين A4 جاهزة للطباعة</p>
+<div dir="rtl">
+<button type="button" id="rev" aria-pressed="false">وضع المراجعة: اخفِ التعاريف</button>
+<button type="button" id="all" aria-pressed="false">اكشف كل الأجوبة</button>
+</div>
+</nav>
+
+<!-- ============ SHEET 1 ============ -->
+<section class="sheet" aria-label="Page 5">
+<header class="hd">
+<div>
+<h1>Acids and Bases</h1>
+<p class="h1ar" dir="rtl">الأحماض والقواعد</p>
+</div>
+<div class="meta">
+<div>1st Stage<br><b>Acid–Base</b> · Buffer System</div>
+<div class="slide"><span>SLIDE</span><strong>3</strong></div>
+</div>
+</header>
+
+<div class="strip" role="img" aria-label="pH scale 0 to 14: acidic below 7, neutral at 7, basic above 7. Gastric juice 1.5 to 3.5, blood 7.35 to 7.45, household ammonia about 11.">
+<div class="ends"><span class="a">← Acidic · [H⁺] ↑</span><span class="n">7 = Neutral</span><span class="b">Basic · [OH⁻] ↑ →</span></div>
+<div class="scale">
+<span style="background:#c81d25">0</span><span style="background:#e0352b">1</span><span style="background:#ee5a24">2</span><span class="d" style="background:#f5842b">3</span><span class="d" style="background:#f8a92c">4</span><span class="d" style="background:#f4cd2a">5</span><span class="d" style="background:#c8d531">6</span><span class="d" style="background:#6dbb45">7</span><span class="d" style="background:#2fa560">8</span><span style="background:#14927f">9</span><span style="background:#1878a6">10</span><span style="background:#2659b4">11</span><span style="background:#3445a8">12</span><span style="background:#46379a">13</span><span style="background:#562d86">14</span>
+</div>
+<div class="marks">
+<span class="mk br" style="left:13.33%;width:13.33%">عصارة المعدة <span class="ltr">1.5–3.5</span></span>
+<span class="mk bl" style="left:52.67%">الدم <span class="ltr">7.35–7.45</span></span>
+<span class="mk" style="left:76.67%">أمونيا منزلية <span class="ltr">≈ 11</span></span>
+</div>
+</div>
+
+<h2 class="sec">Slide Text <span dir="rtl">نص السلايد</span></h2>
+
+<article class="term" style="--c:var(--osm)" tabindex="0">
+<div class="viz">
+<svg viewBox="0 0 168 92" role="img" aria-label="Beaker of 1 kg water with nine dissolved particles">
+<path d="M31 26V74Q31 83 40 83H100Q109 83 109 74V26Z" fill="#0b7a8f" fill-opacity=".13"/>
+<path d="M31 26H109" stroke="#0b7a8f" stroke-width="1.5"/>
+<path d="M24 8H30V74Q30 84 40 84H100Q110 84 110 74V8H116" fill="none" stroke="#3b4150" stroke-width="2" stroke-linejoin="round"/>
+<path d="M30 40H37M30 54H37M30 68H37" stroke="#3b4150" stroke-width="1.2"/>
+<g fill="#0b7a8f"><circle cx="48" cy="38" r="4.5"/><circle cx="68" cy="35" r="4.5"/><circle cx="92" cy="40" r="4.5"/><circle cx="58" cy="54" r="4.5"/><circle cx="82" cy="52" r="4.5"/><circle cx="100" cy="60" r="4.5"/><circle cx="48" cy="70" r="4.5"/><circle cx="72" cy="72" r="4.5"/><circle cx="94" cy="76" r="4.5"/></g>
+<text x="140" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#141821">1 kg</text>
+<text x="140" y="64" text-anchor="middle" font-size="10.5" fill="#5d6372">solvent</text>
+</svg>
+<p class="f">particles ÷ kg solvent</p>
+<p class="fa">الوحدة: <span class="ltr">mOsm/kg</span></p>
+</div>
+<div>
+<div class="th"><h3>Osmolality</h3><span dir="rtl">الأوزمولالية</span></div>
+<p class="en">A <ruby>measure<rt>مقياس</rt></ruby> of the number of <ruby>dissolved<rt>ذائبة</rt></ruby> <ruby>particles<rt>جُسيمات</rt></ruby> in one kilogram of <ruby>solvent<rt>مُذيب</rt></ruby>; it <ruby>indicates<rt>يدل على</rt></ruby> the <ruby>concentration<rt>تركيز</rt></ruby> of <ruby>molecules<rt>جزيئات</rt></ruby> that affect water movement <ruby>across<rt>عَبر</rt></ruby> <ruby>membranes<rt>أغشية</rt></ruby>.</p>
+<p class="arb" dir="rtl">مقياس لعدد الجسيمات الذائبة في كيلوغرام واحد من المُذيب؛ ويدل على تركيز الجزيئات اللي تأثّر على حركة الماء عبر الأغشية.</p>
+</div>
+</article>
+
+<article class="term" style="--c:var(--acid)" tabindex="0">
+<div class="viz">
+<svg viewBox="0 0 168 92" role="img" aria-label="Six acid molecules, only one has split into H plus and A minus">
+<use href="#mHA" x="26" y="28"/><use href="#mHA" x="70" y="24"/><use href="#mHA" x="114" y="30"/><use href="#mHA" x="26" y="66"/><use href="#mHA" x="70" y="64"/>
+<use href="#mA" x="112" y="68"/><path d="M123 63L141 56" stroke="#8a90a0" stroke-dasharray="2 2"/><use href="#mH" x="149" y="52"/>
+<text x="26" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="#141821">HA</text>
+<text x="112" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#141821">A⁻</text>
+<text x="151" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c8232c">H⁺</text>
+</svg>
+<p class="f">HA ⇌ H⁺ + A⁻</p>
+<p class="fa">مثال: <span class="ltr">CH₃COOH</span></p>
+</div>
+<div>
+<div class="th"><h3>Weak Acid</h3><span dir="rtl">الحامض الضعيف</span></div>
+<p class="en">An acid that does not <ruby>fully<rt>بالكامل</rt></ruby> <ruby>dissociate<rt>يتفكك</rt></ruby> in water, producing a small amount of <b>H⁺</b> <ruby>ions<rt>أيونات</rt></ruby>.</p>
+<p class="arb" dir="rtl">حامض ما يتفكك بالكامل بالماء، فيطلّع كمية قليلة من أيونات <span class="ltr">H⁺</span>.</p>
+</div>
+</article>
+
+<article class="term" style="--c:var(--base)" tabindex="0">
+<div class="viz">
+<svg viewBox="0 0 168 92" role="img" aria-label="Six base molecules, only one has taken H from water, releasing one OH minus">
+<use href="#mB" x="26" y="28"/><use href="#mB" x="70" y="24"/><use href="#mB" x="114" y="30"/><use href="#mB" x="26" y="66"/><use href="#mB" x="70" y="64"/>
+<use href="#mBH" x="110" y="68"/><path d="M121 62L139 55" stroke="#8a90a0" stroke-dasharray="2 2"/><use href="#mOH" x="147" y="52"/>
+<text x="26" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="#141821">B</text>
+<text x="110" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#141821">BH⁺</text>
+<text x="150" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2f45b5">OH⁻</text>
+</svg>
+<p class="f">B + H₂O ⇌ BH⁺ + OH⁻</p>
+<p class="fa">مثال: <span class="ltr">NH₃</span></p>
+</div>
+<div>
+<div class="th"><h3>Weak Base</h3><span dir="rtl">القاعدة الضعيفة</span></div>
+<p class="en">A base that does not fully <ruby>ionize<rt>يتأيّن</rt></ruby> in water, producing a small amount of <b>OH⁻</b> ions.</p>
+<p class="arb" dir="rtl">قاعدة ما تتأيّن بالكامل بالماء، فتطلّع كمية قليلة من أيونات <span class="ltr">OH⁻</span>.</p>
+</div>
+</article>
+
+<article class="term" style="--c:var(--buf)" tabindex="0">
+<div class="viz">
+<svg viewBox="0 0 168 92" role="img" aria-label="Buffer pair: A minus catches added H plus, HA neutralises added OH minus">
+<use href="#mH" x="16" y="18"/><path d="M23 24Q40 30 50 42" fill="none" stroke="#3b4150" stroke-width="1.4" marker-end="url(#ar)"/>
+<use href="#mOH" x="150" y="20"/><path d="M143 26Q128 31 118 42" fill="none" stroke="#3b4150" stroke-width="1.4" marker-end="url(#ar)"/>
+<use href="#mA" x="60" y="54"/><use href="#mHA" x="104" y="54"/>
+<text x="60" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#141821">A⁻</text>
+<text x="104" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#141821">HA</text>
+<text x="16" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#c8232c">+H⁺</text>
+<text x="152" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#2f45b5">+OH⁻</text>
+</svg>
+<p class="f">A⁻ + H⁺ → HA<br>HA + OH⁻ → A⁻ + H₂O</p>
+<p class="fa">بالدم: <span class="ltr">H₂CO₃ / HCO₃⁻</span></p>
+</div>
+<div>
+<div class="th"><h3>Buffer Solution</h3><span dir="rtl">المحلول المنظِّم (البفر)</span></div>
+<p class="en">A solution that contains a weak acid and its <ruby>conjugate<rt>المرافقة</rt></ruby> base (or <ruby>vice versa<rt>العكس</rt></ruby>) and <ruby>resists<rt>يقاوم</rt></ruby> changes in pH when small amounts of acids or bases are added.</p>
+<p class="arb" dir="rtl">محلول يحتوي على حامض ضعيف وقاعدته المرافِقة (أو العكس)، ويقاوم تغيّر الـ <span class="ltr">pH</span> لما نضيف كميات قليلة من حوامض أو قواعد.</p>
+</div>
+</article>
+
+<article class="term" style="--c:#141821" tabindex="0">
+<div class="viz" style="--c:#c8232c">
+<svg viewBox="0 0 168 100" role="img" aria-label="pH 5 has 1 unit of H plus, pH 4 has 10, pH 3 has 100">
+<g fill="#c8232c" id="phg"></g>
+<text x="1" y="97" text-anchor="start" font-size="10.5" font-weight="700" fill="#141821">pH 5</text>
+<text x="41.5" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#141821">pH 4</text>
+<text x="126.5" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#141821">pH 3</text>
+<text x="14" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#5d6372">×10</text>
+<text x="74" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#5d6372">×10</text>
+</svg>
+<p class="f">pH = −log[H⁺]</p>
+<p class="fa">كل درجة نازلة = <span class="ltr">H⁺ ×10</span></p>
+</div>
+<div>
+<div class="th"><h3>pH</h3><span dir="rtl" style="color:#141821">الأس الهيدروجيني</span></div>
+<p class="en">A <ruby>scale<rt>مقياس مدرّج</rt></ruby> that measures how <ruby>acidic<rt>حامضي</rt></ruby> or <ruby>basic<rt>قاعدي</rt></ruby> a solution is, <ruby>ranging<rt>يتراوح</rt></ruby> from 0 to 14; lower values indicate higher <ruby>acidity<rt>حموضة</rt></ruby>, while higher values indicate greater <ruby>basicity<rt>قاعدية</rt></ruby>.</p>
+<p class="arb" dir="rtl">مقياس يقيس شكد المحلول حامضي أو قاعدي، يتراوح من 0 إلى 14؛ الأرقام الواطية تعني حموضة أعلى، والأرقام العالية تعني قاعدية أكبر.</p>
+</div>
+</article>
+
+<footer class="ft"><span><b>Acid–Base</b> | Buffer System · 1st Stage</span><span class="pg">5</span></footer>
+</section>
+
+<!-- ============ SHEET 2 ============ -->
+<section class="sheet s2" aria-label="Page 6">
+<h2 class="sec" style="margin-top:0">Explained <span dir="rtl">الشرح من الصفر</span></h2>
+
+<div class="two">
+<svg viewBox="0 0 300 196" role="img" aria-label="Two compartments separated by a membrane. Left has few particles, right has many. Water moves from left to right and the right level rises.">
+<rect x="10" y="20" width="280" height="150" rx="10" fill="none" stroke="#3b4150" stroke-width="2"/>
+<path d="M12 70H149V168H22Q12 168 12 158Z" fill="#0b7a8f" fill-opacity=".12"/>
+<path d="M151 46H288V158Q288 168 278 168H151Z" fill="#0b7a8f" fill-opacity=".2"/>
+<path d="M12 70H149M151 46H288" stroke="#0b7a8f" stroke-width="1.5"/>
+<path d="M150 22V168" stroke="#141821" stroke-width="2.2" stroke-dasharray="5 4"/>
+<g fill="#0b7a8f"><circle cx="50" cy="100" r="5"/><circle cx="100" cy="92" r="5"/><circle cx="72" cy="140" r="5"/><circle cx="124" cy="150" r="5"/>
+<circle cx="176" cy="66" r="5"/><circle cx="206" cy="72" r="5"/><circle cx="240" cy="64" r="5"/><circle cx="268" cy="78" r="5"/><circle cx="188" cy="100" r="5"/><circle cx="222" cy="104" r="5"/><circle cx="256" cy="110" r="5"/><circle cx="176" cy="134" r="5"/><circle cx="210" cy="140" r="5"/><circle cx="244" cy="146" r="5"/><circle cx="272" cy="140" r="5"/><circle cx="196" cy="160" r="4"/></g>
+<g stroke="#2f45b5" stroke-width="2.2" fill="none" marker-end="url(#ar)"><path d="M118 112H180"/><path d="M118 128H180"/></g>
+<text x="149" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#2f45b5" paint-order="stroke" stroke="#fff" stroke-width="4">H₂O</text>
+<text x="80" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#5d6372">few particles</text>
+<text x="220" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#0b7a8f">many particles</text>
+<text x="150" y="188" text-anchor="middle" font-size="12" fill="#141821">semi-permeable membrane</text>
+<path d="M150 170V176" stroke="#141821"/>
+</svg>
+<div dir="rtl">
+<p class="h4"><span class="ltr">Osmolality</span> — شنو هي؟</p>
+<p class="body">تخيّل كيلو ماي، وذوّبت بيه ملح وسكر. الأوزمولالية = <b>نعدّ كم جسيم ذايب</b> بهذا الكيلو. كل ما زاد العدد، زاد سحب الماي لهذا المكان عبر الغشاء.</p>
+<p class="an"><b>تشبيه:</b> مثل الكيّا بباب المعظم: الناس تنسحب للمكان اللي بيه زحمة أكثر. الماي هم ينسحب للجهة اللي بيها جسيمات أكثر.</p>
+<ul class="facts">
+<li>المهم <b>العدد</b> مو نوع الجسيم: <span class="ltr">NaCl</span> بالماي يصير <span class="ltr">Na⁺ + Cl⁻</span> يعني جسيمين، بينما الـ <span class="ltr">glucose</span> يبقى جسيم واحد.</li>
+<li>رقم يفيدك: أوزمولالية البلازما الطبيعية تقريباً <span class="ltr">275–295 mOsm/kg</span>.</li>
+</ul>
+</div>
+</div>
+
+<h2 class="sec">How it connects <span dir="rtl">كيف ترتبط المفاهيم</span></h2>
+<div class="chain" dir="ltr">
+<div class="nd" style="--c:var(--acid)"><b>HA</b><span dir="rtl">حامض ضعيف</span></div>
+<div class="op">+</div>
+<div class="nd" style="--c:var(--base)"><b>A⁻</b><span dir="rtl">قاعدته المرافقة</span></div>
+<div class="op">=</div>
+<div class="nd" style="--c:var(--buf)"><b>Buffer</b><span dir="rtl">محلول منظِّم</span></div>
+<div class="op">→</div>
+<div class="nd ph"><b>pH stable</b><span dir="rtl">الـ <span class="ltr">pH</span> يبقى تقريباً ثابت</span></div>
+</div>
+<p class="body2" dir="rtl">بجسمك: الزوج <span class="ltr">H₂CO₃ / HCO₃⁻</span> (حامض الكربونيك وقاعدته المرافقة البيكاربونات) هو البفر الرئيسي بالدم، ويخلي الـ <span class="ltr">pH</span> بين <span class="ltr">7.35</span> و <span class="ltr">7.45</span>.</p>
+
+<h2 class="sec">Exam traps <span dir="rtl">فخاخ الامتحان</span></h2>
+<div class="traps" dir="rtl">
+<div class="tr"><h4><span class="ltr">Osmolality ≠ Osmolarity</span></h4><p><span class="ltr">Osmolality</span> لكل <b>kg مُذيب</b> <span class="ltr">(mOsm/kg)</span>، و <span class="ltr">Osmolarity</span> لكل <b>L محلول</b> <span class="ltr">(mOsm/L)</span>. الوحدة هي اللي تفرّقهم.</p></div>
+<div class="tr"><h4>ضعيف ≠ مخفّف</h4><p><span class="ltr">Weak / Strong</span> = شكد يتفكك. <span class="ltr">Dilute / Concentrated</span> = شكد كميته بالحجم. يصير حامض ضعيف ومركّز بنفس الوقت.</p></div>
+<div class="tr"><h4>السهم يكشف القوة</h4><p>قوي: <span class="ltr">HA → H⁺ + A⁻</span> (تفكك كامل). ضعيف: <span class="ltr">HA ⇌ H⁺ + A⁻</span> (تفكك جزئي وتوازن).</p></div>
+<div class="tr"><h4><span class="ltr">0.3</span> بالـ <span class="ltr">pH</span> مو شي بسيط</h4><p>المقياس لوغاريتمي: لو نزل <span class="ltr">pH</span> الدم من <span class="ltr">7.4</span> إلى <span class="ltr">7.1</span>، تركيز <span class="ltr">H⁺</span> يتضاعف تقريباً <span class="ltr">(×2)</span>.</p></div>
+</div>
+
+<h2 class="sec">Self-test <span dir="rtl">اختبر نفسك</span></h2>
+<p class="tip" dir="rtl">اضغط على السؤال حتى يطلع جوابه. بالورقة المطبوعة الأجوبة مقلوبة جوّه.</p>
+<ol class="quiz" dir="rtl">
+<li class="q" tabindex="0">ليش نكتب <span class="ltr">⇌</span> وية الحامض الضعيف؟<span class="ans">لأن التفكك جزئي والتفاعل عكسي، فيصير توازن بين <span class="ltr">HA</span> و <span class="ltr">H⁺ + A⁻</span>.</span></li>
+<li class="q" tabindex="0">محلول <span class="ltr">pH 3</span> ومحلول <span class="ltr">pH 5</span>: ياهو أحمض، وبكم مرة؟<span class="ans">الـ <span class="ltr">pH 3</span>، وأحمض بـ 100 مرة <span class="ltr">(10 × 10)</span>.</span></li>
+<li class="q" tabindex="0">شنو الفرق بين <span class="ltr">Osmolality</span> و <span class="ltr">Osmolarity</span>؟<span class="ans">الأولى لكل kg مُذيب، والثانية لكل L محلول.</span></li>
+<li class="q" tabindex="0">ضفنا <span class="ltr">H⁺</span> للبفر، منو يلزمه؟<span class="ans">القاعدة المرافقة <span class="ltr">A⁻</span>، وتتحول إلى <span class="ltr">HA</span>.</span></li>
+<li class="q" tabindex="0">محلولين بينهم غشاء، وين يروح الماي؟<span class="ans">للجهة اللي بيها جسيمات أكثر (أوزمولالية أعلى).</span></li>
+<li class="q" tabindex="0"><span class="ltr">NH₃</span> بالماي: شنو الأيون اللي يطلع؟<span class="ans"><span class="ltr">OH⁻</span> بكمية قليلة: <span class="ltr">NH₃ + H₂O ⇌ NH₄⁺ + OH⁻</span>.</span></li>
+</ol>
+<p class="key" dir="rtl"><b>الأجوبة:</b> 1) تفكك جزئي ← توازن · 2) <span class="ltr">pH 3</span>، ×100 · 3) kg مُذيب مقابل L محلول · 4) <span class="ltr">A⁻</span> ويصير <span class="ltr">HA</span> · 5) للجهة الأكثر جسيمات · 6) <span class="ltr">OH⁻</span> قليل</p>
+
+<footer class="ft"><span><b>Acid–Base</b> | Buffer System · 1st Stage</span><span class="pg">6</span></footer>
+</section>
+
+<script>
+{
+const g=document.getElementById('phg');
+const cell=(x,y)=>'<rect x="'+x+'" y="'+y+'" width="7" height="7" rx="1"/>';
+let h=cell(4,76);
+for(let r=0;r<2;r++)for(let c=0;c<5;c++)h+=cell(22+c*8,68+r*8);
+for(let r=0;r<10;r++)for(let c=0;c<10;c++)h+=cell(87+c*8,4+r*8);
+g.innerHTML=h;
+const body=document.body,rev=document.getElementById('rev'),all=document.getElementById('all');
+rev.addEventListener('click',()=>{const on=body.classList.toggle('rev');rev.setAttribute('aria-pressed',on);document.querySelectorAll('.term.show').forEach(t=>t.classList.remove('show'))});
+const flip=(el,cls)=>el.classList.toggle(cls);
+document.querySelectorAll('.term').forEach(t=>{
+t.addEventListener('click',()=>{if(body.classList.contains('rev'))flip(t,'show')});
+t.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&body.classList.contains('rev')){e.preventDefault();flip(t,'show')}});
+});
+const qs=[...document.querySelectorAll('.q')];
+qs.forEach(q=>{
+q.addEventListener('click',()=>flip(q,'open'));
+q.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(q,'open')}});
+});
+all.addEventListener('click',()=>{const on=all.getAttribute('aria-pressed')!=='true';all.setAttribute('aria-pressed',on);qs.forEach(q=>q.classList.toggle('open',on))});
+}
+</script>
+</body>
+</html>
