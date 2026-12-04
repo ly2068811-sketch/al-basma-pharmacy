@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acids and Bases Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE study booklet page: bold, friendly, exact
+   IDEA an illustrated chemistry workbook page: cobalt field, pill tabs, yellow highlighter tags, line-art mascot
+   PICTURE a flask mascot standing on the pH indicator strip; small line-art molecules beside each term
+   COLOUR white paper, cobalt #1f5fd6 field, ink #0f1b3d outlines, yellow #ffd23f tags, coral #e5483f for acid only
+   TYPE Poppins 700 for English heads + Readex Pro (Arabic and body), Plex Sans for sub/superscript fallback
+   LAYOUT one A4 sheet: cobalt header, strip card overlapping it, osmolality + idea row, acid VS base row, buffer, pH */
+:root{color-scheme:light dark;--desk:light-dark(#e6e8ee,#15171c);--co:#1f5fd6;--co2:#0f3f9e;--ink:#0f1b3d;--sky:#e8efff;--line:#d3def7;--yel:#ffd23f;--acid:#e5483f;--mut:#56607a;--gl:#b4580a;--t:'Readex Pro','IBM Plex Sans',Tahoma,sans-serif;--d:'Poppins','IBM Plex Sans',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:13px/1.55 var(--t);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{position:relative;width:794px;height:1123px;margin:24px auto;background:#fff;overflow:hidden;color-scheme:light;box-shadow:0 1px 2px #0000001f,0 10px 30px #0000001a}
+.hero{position:relative;height:190px;background:var(--co);color:#fff;padding:22px 36px 0;overflow:hidden}
+.deco{position:absolute;inset:0;width:100%;height:100%}
+.pills{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:600 12px/1 var(--d);padding:7px 12px;border-radius:99px;border:1.5px solid #ffffff80;white-space:nowrap}
+.pill.y{background:var(--yel);border-color:var(--ink);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+h1{position:relative;font:800 45px/1.04 var(--d);letter-spacing:-.025em;margin:10px 0 0}
+.h1ar{position:relative;font:600 21px/1.4 var(--t);margin:0;color:#dbe6ff;text-align:left}
+.mascot{position:absolute;right:40px;top:3px;width:160px;height:160px;z-index:1}
+.strip{position:relative;z-index:2;margin:-50px 36px 0;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:7px 14px 0;box-shadow:4px 4px 0 var(--ink)}
+.ends{display:flex;justify-content:space-between;gap:8px;font:600 11.5px/1.4 'IBM Plex Sans','Readex Pro',sans-serif;margin-bottom:4px}
+.ends .a{color:var(--acid)}.ends .n{color:#3d8a2a}.ends .b{color:var(--co)}
+.scale{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));height:30px;border-radius:99px;overflow:hidden;border:2px solid var(--ink)}
+.scale span{display:grid;place-items:center;font:700 13.5px var(--d);color:#fff}
+.scale .k{color:var(--ink)}
+.marks{position:relative;height:27px}
+.mk{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font:500 11.5px/1.25 var(--t);color:var(--ink);white-space:nowrap}
+.mk::before{content:"";width:2px;height:7px;background:var(--ink)}
+.mk.br{transform:none}
+.mk.br::before{width:100%;height:6px;background:none;border:2px solid var(--ink);border-top:0}
+.mk.bl{color:#1d7a3e;font-weight:700}
+.body{padding:12px 36px 0;display:grid;gap:8px}
+.card{position:relative;border:2px solid var(--line);border-radius:20px;padding:6px 12px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;--c:var(--co)}
+.card.w{grid-template-columns:minmax(0,1fr) 118px;column-gap:14px}
+.card.w .ph{grid-column:1/-1}
+.ph{display:flex;align-items:center;gap:8px;background:var(--c);color:#fff;border-radius:99px;padding:4px 5px 4px 5px}
+.ph i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font:800 12.5px var(--d);font-style:normal;border:1.5px solid var(--ink)}
+.ph h3{flex:1;margin:0;font:700 16px/1.2 var(--d)}
+.ph span{flex:none;background:#fff;color:var(--c);border-radius:99px;padding:3px 12px;font:600 13px/1.4 var(--t)}
+.en{margin:0;line-height:1.9}
+rt{font:500 10px var(--t);color:var(--gl)}
+ruby{ruby-align:center}
+.en b{color:var(--c)}
+.arb{margin:0;padding-top:3px;border-top:1.5px dashed var(--line);line-height:1.65;color:#27304a}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:1px}
+.chip{background:var(--yel);color:var(--ink);border-radius:99px;padding:2px 10px;font:600 12px/1.5 'IBM Plex Sans','Readex Pro',sans-serif;white-space:nowrap;direction:ltr}
+.chip.o{background:#fff;border:1.5px solid var(--line);color:var(--mut)}
+.chips svg{height:30px;width:auto;flex:none}
+.chips svg.mol{height:24px}
+.chips .aw{width:13px;height:9px}
+.chips svg.lgs{height:36px}
+.aw{width:13px;height:9px;vertical-align:0;display:inline-block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aw.l{transform:scaleX(-1)}
+.aw.u{transform:rotate(-90deg);width:10px}
+.side{grid-row:2/span 3;grid-column:2;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bub{width:96px;height:96px;border-radius:50%;border:2.5px solid var(--ink);background:var(--sky);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);overflow:hidden}
+.bub svg{width:100%;height:100%}
+.side .chip{font-size:11.5px;padding:2px 8px}
+.dial{background:conic-gradient(#c81d25,#ee5a24,#f8a92c,#f4cd2a,#c8d531,#6dbb45,#14927f,#1878a6,#2659b4,#46379a,#562d86,#c81d25);padding:9px}
+.dial b{width:100%;height:100%;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-content:center;text-align:center;font:800 24px/1 var(--d)}
+.dial b small{display:block;font:600 10.5px var(--t);color:var(--mut);margin-top:3px}
+.row{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.pair{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:40px;height:40px;border-radius:50%;background:var(--yel);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);display:grid;place-items:center;font:800 13px var(--d)}
+.idea{position:relative;display:flex;flex-direction:column;justify-content:center;border:2px solid var(--ink);border-radius:20px;padding:20px 12px 8px;font-size:12.5px;background:#fffbea;box-shadow:4px 4px 0 var(--ink)}
+.tag{position:absolute;top:-13px;right:14px;display:flex;align-items:center;gap:6px;background:var(--yel);border:2px solid var(--ink);border-radius:99px;padding:2px 12px 2px 8px;font:700 13px/1.5 var(--t)}
+.tag svg{width:18px;height:18px}
+.idea h4{margin:0 0 2px;font:700 14px/1.5 var(--t)}
+.idea h4 .ltr{color:var(--co);font-family:var(--d)}
+.idea p{margin:0;line-height:1.65}
+.an{margin-top:6px!important;border:1.5px dashed var(--ink);border-radius:12px;padding:3px 9px;background:#fff}
+.an b{color:var(--gl)}
+.ft{position:absolute;left:36px;right:36px;bottom:14px;display:flex;align-items:center;gap:12px;font:500 12px var(--t);color:var(--mut)}
+.ft b{color:var(--ink)}
+.ft::after{content:"";order:2;flex:1;height:2px;background:var(--co);border-radius:2px}
+.hex{order:3;width:38px;height:34px;display:grid;place-items:center;background:var(--co);color:#fff;font:700 14px var(--d);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+@media screen and (max-width:840px){
+.sheet{width:auto;height:auto;margin:0;box-shadow:none;padding-bottom:64px}
+.hero{padding:18px 16px 0;height:auto;min-height:200px;padding-bottom:64px}
+.mascot{width:112px;height:112px;right:8px;top:64px}
+h1{font-size:36px;padding-right:110px}
+.h1ar{padding-right:110px}
+.strip{margin:-48px 12px 0;padding:8px 10px 2px}
+.body{padding:12px 12px 0}
+.row,.pair{grid-template-columns:minmax(0,1fr)}
+.pair{gap:12px}
+.vs{display:none}
+.ft{left:16px;right:16px}
+}
+@media screen and (max-width:600px){
+.card.w{grid-template-columns:minmax(0,1fr)}
+.side{grid-row:auto;grid-column:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+.scale span{font-size:10.5px}
+.ends,.mk{font-size:10.5px}
+.ph span{padding:3px 8px;font-size:12px}
+}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.sheet{margin:0;box-shadow:none;width:210mm;height:297mm}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f1b3d"/></marker>
+<g id="mHA"><circle r="9" fill="#fff" stroke="#0f1b3d" stroke-width="2"/><circle cx="8" cy="-7" r="5" fill="#e5483f" stroke="#0f1b3d" stroke-width="1.6"/></g>
+<g id="mA"><circle r="9" fill="#fff" stroke="#0f1b3d" stroke-width="2"/><path d="M-3.5 0H3.5" stroke="#0f1b3d" stroke-width="2"/></g>
+<g id="mH"><circle r="5.5" fill="#e5483f" stroke="#0f1b3d" stroke-width="1.6"/><path d="M-2.5 0H2.5M0 -2.5V2.5" stroke="#fff" stroke-width="1.6"/></g>
+<g id="mB"><circle r="9" fill="#cddcff" stroke="#0f1b3d" stroke-width="2"/></g>
+<g id="mBH"><circle r="9" fill="#cddcff" stroke="#0f1b3d" stroke-width="2"/><circle cx="8" cy="-7" r="4.5" fill="#fff" stroke="#0f1b3d" stroke-width="1.6"/><path d="M-2.5 0H2.5M0 -2.5V2.5" stroke="#0f1b3d" stroke-width="1.8"/></g>
+<g id="mOH"><circle r="6.5" fill="#1f5fd6" stroke="#0f1b3d" stroke-width="1.6"/><circle cx="6" cy="-5" r="3.6" fill="#fff" stroke="#0f1b3d" stroke-width="1.4"/><path d="M-2.4 0H2.4" stroke="#fff" stroke-width="1.6"/></g>
+<path id="spk" d="M0 -9Q1.6 -1.6 9 0Q1.6 1.6 0 9Q-1.6 1.6 -9 0Q-1.6 -1.6 0 -9Z"/>
+<linearGradient id="liq" x1="0" x2="1"><stop offset="0" stop-color="#e0352b"/><stop offset=".25" stop-color="#f5842b"/><stop offset=".45" stop-color="#f4cd2a"/><stop offset=".6" stop-color="#6dbb45"/><stop offset=".8" stop-color="#1878a6"/><stop offset="1" stop-color="#562d86"/></linearGradient>
+</defs></svg>
+
+<section class="sheet" aria-label="Page 5">
+<header class="hero">
+<svg class="deco" aria-hidden="true" viewBox="0 0 794 208" preserveAspectRatio="xMaxYMin slice">
+<circle cx="770" cy="-6" r="92" fill="#fff" fill-opacity=".09"/>
+<circle cx="610" cy="22" r="40" fill="#fff" fill-opacity=".08"/>
+<circle cx="560" cy="78" r="9" fill="#ffd23f"/>
+<circle cx="586" cy="96" r="4.5" fill="#fff" fill-opacity=".6"/>
+<circle cx="470" cy="20" r="16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+<circle cx="-20" cy="214" r="80" fill="#fff" fill-opacity=".06"/>
+<g fill="#fff" fill-opacity=".22"><circle cx="330" cy="160" r="2.5"/><circle cx="346" cy="160" r="2.5"/><circle cx="362" cy="160" r="2.5"/><circle cx="330" cy="176" r="2.5"/><circle cx="346" cy="176" r="2.5"/><circle cx="362" cy="176" r="2.5"/></g>
+</svg>
+<div class="pills"><span class="pill y">Slide 3</span><span class="pill">1st Stage</span><span class="pill">Acid–Base · Buffer System</span></div>
+<h1>Acids and Bases</h1>
+<p class="h1ar" dir="rtl">الأحماض والقواعد</p>
+</header>
+
+<svg class="mascot" viewBox="0 0 240 240" role="img" aria-label="A smiling flask holding a pH paper strip">
+<path d="M44 58C76 12 168 4 204 42C238 78 236 160 208 196C180 232 82 236 46 204C12 174 14 104 44 58Z" fill="#fff"/>
+<use href="#spk" x="206" y="30" fill="#ffd23f" stroke="#0f1b3d" stroke-width="1.5"/>
+<use href="#spk" x="30" y="122" fill="#ffd23f" stroke="#0f1b3d" stroke-width="1.5" transform="translate(30 122) scale(.7) translate(-30 -122)"/>
+<rect x="182" y="58" width="15" height="54" rx="3" fill="#fff" stroke="#0f1b3d" stroke-width="3"/>
+<rect x="183.5" y="60" width="12" height="12" fill="#e0352b"/><rect x="183.5" y="72" width="12" height="12" fill="#f4cd2a"/><rect x="183.5" y="84" width="12" height="12" fill="#6dbb45"/><rect x="183.5" y="96" width="12" height="13" fill="#2659b4"/>
+<rect x="182" y="58" width="15" height="54" rx="3" fill="none" stroke="#0f1b3d" stroke-width="3"/>
+<ellipse cx="94" cy="209" rx="11" ry="5" fill="#0f1b3d"/><ellipse cx="146" cy="209" rx="11" ry="5" fill="#0f1b3d"/>
+<path d="M103 40V92L61 185Q54 206 77 206H163Q186 206 179 185L137 92V40Z" fill="#fff"/>
+<path d="M82 138Q101 130 120 138T158 138L179 184Q185 205 163 205H77Q55 205 61 184Z" fill="url(#liq)"/>
+<path d="M82 138Q101 130 120 138T158 138" fill="none" stroke="#0f1b3d" stroke-width="3" stroke-linecap="round"/>
+<g fill="#fff" fill-opacity=".85"><circle cx="100" cy="166" r="4"/><circle cx="134" cy="176" r="3"/><circle cx="116" cy="191" r="5"/><circle cx="150" cy="158" r="2.5"/></g>
+<path d="M68 176Q66 190 77 197" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-opacity=".8"/>
+<path d="M103 40V92L61 185Q54 206 77 206H163Q186 206 179 185L137 92V40" fill="none" stroke="#0f1b3d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M103 56H112M103 70H112" stroke="#0f1b3d" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="94" y="28" width="52" height="13" rx="6.5" fill="#fff" stroke="#0f1b3d" stroke-width="4"/>
+<g fill="#fff" stroke="#0f1b3d" stroke-width="2.5"><circle cx="128" cy="17" r="5"/><circle cx="113" cy="9" r="3.5"/><circle cx="139" cy="5" r="2.5"/></g>
+<circle cx="110" cy="113" r="5.5" fill="#0f1b3d"/><circle cx="130" cy="113" r="5.5" fill="#0f1b3d"/>
+<circle cx="112" cy="111" r="1.9" fill="#fff"/><circle cx="132" cy="111" r="1.9" fill="#fff"/>
+<path d="M112 123Q120 131 128 123" fill="none" stroke="#0f1b3d" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="100" cy="123" rx="5" ry="3" fill="#ff8a7a"/><ellipse cx="140" cy="123" rx="5" ry="3" fill="#ff8a7a"/>
+<path d="M86 130Q64 120 58 94" fill="none" stroke="#0f1b3d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="57" cy="87" r="7.5" fill="#fff" stroke="#0f1b3d" stroke-width="3.5"/>
+<path d="M42 76Q37 86 42 96M34 72Q27 86 34 100" fill="none" stroke="#0f1b3d" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M154 130Q176 138 187 120" fill="none" stroke="#0f1b3d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="189" cy="114" r="7.5" fill="#fff" stroke="#0f1b3d" stroke-width="3.5"/>
+<g font-family="Poppins,sans-serif" font-weight="700" text-anchor="middle">
+<circle cx="40" cy="164" r="14" fill="#e5483f" stroke="#0f1b3d" stroke-width="2.5"/><text x="40" y="168.5" font-size="12" fill="#fff">H⁺</text>
+<circle cx="210" cy="160" r="16" fill="#1f5fd6" stroke="#0f1b3d" stroke-width="2.5"/><text x="210" y="164.5" font-size="11.5" fill="#fff">OH⁻</text>
+</g>
+</svg>
+
+<div class="strip" role="img" aria-label="pH scale 0 to 14: acidic below 7, neutral at 7, basic above 7. Gastric juice 1.5 to 3.5, blood 7.35 to 7.45, household ammonia about 11.">
+<div class="ends"><span class="a"><svg class="aw l" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5H14M10 1.5L14 5L10 8.5"/></svg> Acidic · [H⁺] <svg class="aw u" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5H14M10 1.5L14 5L10 8.5"/></svg></span><span class="n">7 = Neutral</span><span class="b">Basic · [OH⁻] <svg class="aw u" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5H14M10 1.5L14 5L10 8.5"/></svg> <svg class="aw" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5H14M10 1.5L14 5L10 8.5"/></svg></span></div>
+<div class="scale">
+<span style="background:#c81d25">0</span><span style="background:#e0352b">1</span><span style="background:#ee5a24">2</span><span class="k" style="background:#f5842b">3</span><span class="k" style="background:#f8a92c">4</span><span class="k" style="background:#f4cd2a">5</span><span class="k" style="background:#c8d531">6</span><span class="k" style="background:#6dbb45">7</span><span class="k" style="background:#2fa560">8</span><span style="background:#14927f">9</span><span style="background:#1878a6">10</span><span style="background:#2659b4">11</span><span style="background:#3445a8">12</span><span style="background:#46379a">13</span><span style="background:#562d86">14</span>
+</div>
+<div class="marks">
+<span class="mk br" style="left:13.33%;width:13.33%"><span>عصارة المعدة <span class="ltr">1.5–3.5</span></span></span>
+<span class="mk bl" style="left:52.67%"><span>الدم <span class="ltr">7.35–7.45</span></span></span>
+<span class="mk" style="left:76.67%"><span>أمونيا منزلية <span class="ltr">≈ 11</span></span></span>
+</div>
+</div>
+
+<main class="body">
+<div class="row">
+<article class="card" style="--c:var(--co)">
+<div class="ph"><i>1</i><h3>Osmolality</h3><span dir="rtl">الأوزمولالية</span></div>
+<p class="en">A <ruby>measure<rt>مقياس</rt></ruby> of the number of <ruby>dissolved<rt>ذائبة</rt></ruby> <ruby>particles<rt>جُسيمات</rt></ruby> in one kilogram of <ruby>solvent<rt>مُذيب</rt></ruby>; it <ruby>indicates<rt>يدل على</rt></ruby> the <ruby>concentration<rt>تركيز</rt></ruby> of <ruby>molecules<rt>جزيئات</rt></ruby> that affect water movement <ruby>across<rt>عَبر</rt></ruby> <ruby>membranes<rt>أغشية</rt></ruby>.</p>
+<p class="arb" dir="rtl">مقياس لعدد الجسيمات الذائبة في كيلوغرام واحد من المُذيب؛ ويدل على تركيز الجزيئات اللي تأثّر على حركة الماء عبر الأغشية.</p>
+<div class="chips">
+<svg viewBox="0 0 44 36" aria-hidden="true"><path d="M8 12V30Q8 33 11 33H31Q34 33 34 30V12Z" fill="#cddcff"/><path d="M4 3H8V30Q8 33 11 33H31Q34 33 34 30V3H38" fill="none" stroke="#0f1b3d" stroke-width="2.2" stroke-linejoin="round"/><g fill="#1f5fd6"><circle cx="14" cy="18" r="2.4"/><circle cx="22" cy="16" r="2.4"/><circle cx="29" cy="20" r="2.4"/><circle cx="17" cy="26" r="2.4"/><circle cx="26" cy="28" r="2.4"/></g></svg>
+<span class="chip">particles ÷ kg solvent</span><span class="chip o">mOsm/kg</span>
+</div>
+</article>
+<aside class="idea" dir="rtl">
+<span class="tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2a5.6 5.6 0 0 0-3.3 10.1V14.6h6.6v-2.3A5.6 5.6 0 0 0 10 2.2z" fill="#fff" stroke="#0f1b3d" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.4 17.2h5.2" stroke="#0f1b3d" stroke-width="1.6" stroke-linecap="round"/></svg>الشرح من الصفر</span>
+<h4><span class="ltr">Osmolality</span> — شنو هي؟</h4>
+<p>تخيّل كيلو ماي، وذوّبت بيه ملح وسكر. الأوزمولالية = <b>نعدّ كم جسيم ذايب</b> بهذا الكيلو. كل ما زاد العدد، زاد سحب الماي لهذا المكان عبر الغشاء.</p>
+<p class="an"><b>تشبيه:</b> مثل الكيّا بباب المعظم: الناس تنسحب للمكان اللي بيه زحمة أكثر. الماي هم ينسحب للجهة اللي بيها جسيمات أكثر.</p>
+</aside>
+</div>
+
+<div class="pair">
+<article class="card" style="--c:var(--acid)">
+<div class="ph"><i>2</i><h3>Weak Acid</h3><span dir="rtl">الحامض الضعيف</span></div>
+<p class="en">An acid that does not <ruby>fully<rt>بالكامل</rt></ruby> <ruby>dissociate<rt>يتفكك</rt></ruby> in water, producing a small amount of <b>H⁺</b> <ruby>ions<rt>أيونات</rt></ruby>.</p>
+<p class="arb" dir="rtl">حامض ما يتفكك بالكامل بالماء، فيطلّع كمية قليلة من أيونات <span class="ltr">H⁺</span>.</p>
+<div class="chips">
+<svg class="mol" viewBox="0 0 136 32" role="img" aria-label="Four intact HA molecules and one split into H plus and A minus"><use href="#mHA" x="11" y="20"/><use href="#mHA" x="36" y="20"/><use href="#mHA" x="61" y="20"/><use href="#mHA" x="86" y="20"/><use href="#mA" x="111" y="21"/><path d="M118 14L124 10" stroke="#0f1b3d" stroke-width="1.4" stroke-dasharray="2 2"/><use href="#mH" x="129" y="7"/></svg>
+<span class="chip">HA ⇌ H⁺ + A⁻</span><span class="chip o">CH₃COOH</span>
+</div>
+</article>
+<span class="vs" aria-hidden="true">VS</span>
+<article class="card" style="--c:var(--co)">
+<div class="ph"><i>3</i><h3>Weak Base</h3><span dir="rtl">القاعدة الضعيفة</span></div>
+<p class="en">A base that does not fully <ruby>ionize<rt>يتأيّن</rt></ruby> in water, producing a small amount of <b>OH⁻</b> ions.</p>
+<p class="arb" dir="rtl">قاعدة ما تتأيّن بالكامل بالماء، فتطلّع كمية قليلة من أيونات <span class="ltr">OH⁻</span>.</p>
+<div class="chips">
+<svg class="mol" viewBox="0 0 136 32" role="img" aria-label="Four intact B molecules and one that took H, releasing OH minus"><use href="#mB" x="11" y="20"/><use href="#mB" x="36" y="20"/><use href="#mB" x="61" y="20"/><use href="#mB" x="86" y="20"/><use href="#mBH" x="109" y="21"/><path d="M119 14L123 11" stroke="#0f1b3d" stroke-width="1.4" stroke-dasharray="2 2"/><use href="#mOH" x="128" y="8"/></svg>
+<span class="chip">B + H₂O ⇌ BH⁺ + OH⁻</span><span class="chip o">NH₃</span>
+</div>
+</article>
+</div>
+
+<article class="card w" style="--c:var(--co2)">
+<div class="ph"><i>4</i><h3>Buffer Solution</h3><span dir="rtl">المحلول المنظِّم (البفر)</span></div>
+<p class="en">A solution that contains a weak acid and its <ruby>conjugate<rt>المرافقة</rt></ruby> base (or <ruby>vice versa<rt>العكس</rt></ruby>) and <ruby>resists<rt>يقاوم</rt></ruby> changes in pH when small amounts of acids or bases are added.</p>
+<p class="arb" dir="rtl">محلول يحتوي على حامض ضعيف وقاعدته المرافِقة (أو العكس)، ويقاوم تغيّر الـ <span class="ltr">pH</span> لما نضيف كميات قليلة من حوامض أو قواعد.</p>
+<div class="chips"><span class="chip">A⁻ + H⁺ <svg class="aw" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5H14M10 1.5L14 5L10 8.5"/></svg> HA</span><span class="chip">HA + OH⁻ <svg class="aw" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5H14M10 1.5L14 5L10 8.5"/></svg> A⁻ + H₂O</span><span class="chip o" dir="rtl">بالدم: <span class="ltr">H₂CO₃ / HCO₃⁻</span></span></div>
+<div class="side">
+<div class="bub"><svg viewBox="0 0 100 100" role="img" aria-label="A minus catches added H plus; HA neutralises added OH minus">
+<use href="#mH" x="17" y="26"/><path d="M23 32Q30 40 31 48" fill="none" stroke="#0f1b3d" stroke-width="2" marker-end="url(#ar)"/>
+<use href="#mOH" x="82" y="25"/><path d="M76 32Q70 40 69 48" fill="none" stroke="#0f1b3d" stroke-width="2" marker-end="url(#ar)"/>
+<use href="#mA" x="34" y="62"/><use href="#mHA" x="64" y="62"/>
+<text x="34" y="86" text-anchor="middle" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0f1b3d">A⁻</text>
+<text x="66" y="86" text-anchor="middle" font-family="Poppins,sans-serif" font-size="11" font-weight="700" fill="#0f1b3d">HA</text>
+</svg></div>
+</div>
+</article>
+
+<article class="card w" style="--c:var(--ink)">
+<div class="ph"><i>5</i><h3>pH</h3><span dir="rtl">الأس الهيدروجيني</span></div>
+<p class="en">A <ruby>scale<rt>مقياس مدرّج</rt></ruby> that measures how <ruby>acidic<rt>حامضي</rt></ruby> or <ruby>basic<rt>قاعدي</rt></ruby> a solution is, <ruby>ranging<rt>يتراوح</rt></ruby> from 0 to 14; lower values indicate higher <ruby>acidity<rt>حموضة</rt></ruby>, while higher values indicate greater <ruby>basicity<rt>قاعدية</rt></ruby>.</p>
+<p class="arb" dir="rtl">مقياس يقيس شكد المحلول حامضي أو قاعدي، يتراوح من 0 إلى 14؛ الأرقام الواطية تعني حموضة أعلى، والأرقام العالية تعني قاعدية أكبر.</p>
+<div class="chips">
+<span class="chip">pH = −log[H⁺]</span>
+<svg class="lgs" viewBox="0 0 196 30" role="img" aria-label="pH 5 one unit of H plus, pH 4 ten units, pH 3 one hundred units"><g fill="#e5483f" id="lg"></g>
+<g font-family="Poppins,sans-serif" font-size="9.5" font-weight="700" fill="#0f1b3d"><text x="0" y="12">pH5</text><text x="34" y="12">pH4</text><text x="88" y="12">pH3</text></g>
+<g fill="none" stroke="#56607a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22H27M24 19L27 22L24 25"/><path d="M63 22H81M78 19L81 22L78 25"/></g></svg>
+<span class="chip o" dir="rtl">كل درجة = <span class="ltr">H⁺ ×10</span></span>
+</div>
+<div class="side"><div class="bub dial"><b>pH<small>0 – 14</small></b></div></div>
+</article>
+</main>
+
+<footer class="ft"><span><b>Acid–Base</b> | Buffer System · 1st Stage</span><span class="hex">5</span></footer>
+</section>
+
+<script>
+{
+const g=document.getElementById('lg');
+const c=(x,y)=>'<rect x="'+x+'" y="'+y+'" width="4" height="4" rx=".6"/>';
+let h=c(4,20);
+for(let r=0;r<2;r++)for(let k=0;k<5;k++)h+=c(34+k*5,16+r*5);
+for(let r=0;r<4;r++)for(let k=0;k<25;k++)h+=c(88+k*4.3,13+r*4.3);
+g.innerHTML=h;
+}
+</script>
+</body>
+</html>
